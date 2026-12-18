@@ -1,0 +1,26 @@
+groups:
+  - name: pipeline_menu1_alerts
+    rules:
+      - alert: ConnectorFailure
+        expr: increase(pipeline_connector_runs_total{status="error"}[15m]) > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Échec d'un connecteur du pipeline Menu 1"
+
+      - alert: HighValidationRejectRate
+        expr: sum(rate(pipeline_validation_rejects_total[15m])) by (source) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Volume de rejets anormalement élevé"
+
+      - alert: StalePipelineData
+        expr: pipeline_data_freshness_seconds > 3600
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Données Vélib' ou Météo trop anciennes (> 1h)"
