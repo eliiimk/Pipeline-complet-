@@ -20,4 +20,3 @@ CREATE TABLE staging.meteo_raw (
     ingested_at     TIMESTAMP WITH TIME ZONE DEFAULT SYSTIMESTAMP NOT NULL,
     CONSTRAINT uq_meteo_raw_hash UNIQUE (payload_hash)
 );
-EOF
