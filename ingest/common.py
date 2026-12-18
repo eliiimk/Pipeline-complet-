@@ -1,4 +1,5 @@
 import hashlib
+import gzip
 import json
 import time
 from pathlib import Path
@@ -16,7 +17,11 @@ def fetch_json_with_retry(url: str, retries: int = 3, base_backoff: float = 1.5,
     for attempt in range(retries):
         try:
             with urlopen(url, timeout=timeout) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+                raw = resp.read()
+                encoding = (resp.headers.get("Content-Encoding") or "").lower()
+                if "gzip" in encoding or raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                return json.loads(raw.decode("utf-8"))
         except (HTTPError, URLError, TimeoutError) as exc:
             last_exc = exc
             if attempt == retries - 1:
