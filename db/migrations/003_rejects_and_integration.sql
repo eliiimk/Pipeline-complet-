@@ -21,7 +21,7 @@ CREATE TABLE integration.velib_station_status (
 );
 
 CREATE TABLE integration.meteo_hourly (
-    forecast_hour   TIMESTAMP WITH TIME ZONE PRIMARY KEY,
+    forecast_hour   TIMESTAMP PRIMARY KEY,
     rain_mm         NUMBER(8,2),
     temperature_c   NUMBER(6,2),
     payload_hash    VARCHAR2(64) NOT NULL,
