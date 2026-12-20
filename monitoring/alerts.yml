@@ -8,6 +8,8 @@ groups:
           severity: critical
         annotations:
           summary: "Échec d'un connecteur du pipeline Menu 1"
+          action: "Consulter docs/runbook.md, vérifier les logs de la tâche en échec et l'état d'oracle-free avant de relancer le DAG."
+          owner: "Équipe Data Engineering (astreinte)"
 
       - alert: HighValidationRejectRate
         expr: sum(rate(pipeline_validation_rejects_total[15m])) by (source) > 5
@@ -16,6 +18,8 @@ groups:
           severity: warning
         annotations:
           summary: "Volume de rejets anormalement élevé"
+          action: "Consulter docs/runbook.md et examiner les rejets dans staging.DATA_REJECTS avant de relancer le pipeline."
+          owner: "Équipe Data Engineering (astreinte)"
 
       - alert: StalePipelineData
         expr: pipeline_data_freshness_seconds > 3600
@@ -24,3 +28,5 @@ groups:
           severity: warning
         annotations:
           summary: "Données Vélib' ou Météo trop anciennes (> 1h)"
+          action: "Consulter docs/runbook.md, vérifier l'état du DAG et des connecteurs, puis relancer un run si nécessaire."
+          owner: "Équipe Data Engineering (astreinte)"

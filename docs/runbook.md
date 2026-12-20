@@ -13,7 +13,7 @@
 ## 3. Diagnostic rapide
 - Echec connecteur : verifier les logs de la tache rouge dans Airflow et l'etat d'oracle-free.
 - Module Python introuvable : verifier ingest/ et validation/ dans /opt/airflow/dags et PYTHONPATH=/opt/airflow/dags.
-- Pic de rejets : consulter integration.DATA_REJECTS dans SQL Developer.
+- Pic de rejets : consulter staging.DATA_REJECTS dans SQL Developer.
 - Donnees perimees : verifier que le DAG n'est pas en pause et relancer un run.
 
 ## 4. Securite
